@@ -1,6 +1,12 @@
 using UnityEngine;
 [CreateAssetMenu(menuName ="MonsterGame/Element")]
-public class Element : ScriptableObject
+public abstract class eElement : ScriptableObject
 {
-    private Element element;
+    
+}
+
+public enum Element
+{
+    Juusto,
+    Johannes
 }
