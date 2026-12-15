@@ -1,12 +1,18 @@
 using UnityEngine;
-[CreateAssetMenu(menuName ="MonsterGame/Element")]
-public abstract class eElement : ScriptableObject
-{
-    
-}
 
-public enum Element
+
+public enum ElementType
 {
-    Juusto,
-    Johannes
+    Fire,
+    Water,
+    Earth,
+    Wind
+}
+[CreateAssetMenu(menuName = "MonsterGame/Element")]
+
+public  class eElement : ScriptableObject
+
+{
+    [SerializeField] private ElementType attackElement;
+    public ElementType AttackElement => attackElement;
 }

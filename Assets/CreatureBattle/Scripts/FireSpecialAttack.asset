@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42b11aa1469db81479c8c11bc243ba89, type: 3}
   m_Name: FireSpecialAttack
   m_EditorClassIdentifier: Assembly-CSharp::SpecialAttack
-  attackElement: 
+  attackName: Fire Woosh
+  attackElement: {fileID: 11400000, guid: 827fa28c0dec86b4993f1d47025aeb3d, type: 2}
   damageAmount: 15
   mpCost: 3

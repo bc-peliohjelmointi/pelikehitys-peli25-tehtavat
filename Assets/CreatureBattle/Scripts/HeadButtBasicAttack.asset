@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe1d47228e4a4194d9ca96f59f2d77dd, type: 3}
   m_Name: HeadButtBasicAttack
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
-  attackElement: 
-  damageAmount: 0
+  attackElement: {fileID: 11400000, guid: 827fa28c0dec86b4993f1d47025aeb3d, type: 2}
+  damageAmount: 10
+  attackName: Head Butt

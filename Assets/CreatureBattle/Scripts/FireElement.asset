@@ -11,4 +11,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9fc0f1c90e77d444e91b73faf5797b33, type: 3}
   m_Name: FireElement
-  m_EditorClassIdentifier: Assembly-CSharp::Element
+  m_EditorClassIdentifier: Assembly-CSharp::eElement
