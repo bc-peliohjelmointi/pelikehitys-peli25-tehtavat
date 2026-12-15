@@ -6,7 +6,8 @@ public enum ElementType
     Fire,
     Water,
     Earth,
-    Wind
+    Wind,
+    Neutral
 }
 [CreateAssetMenu(menuName = "MonsterGame/Element")]
 

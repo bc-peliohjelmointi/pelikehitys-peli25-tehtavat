@@ -1,13 +1,34 @@
+using System;
+using TMPro;
 using UnityEngine;
 
 public class BeeCeeMonController : MonoBehaviour
 {
-    [SerializeField] private ElementType beeceeMonElement;
+    [SerializeField] private ElementType ownElement;
     [SerializeField] private Attack attack1;
     [SerializeField] private Attack attack2;
     [SerializeField] private float health = 50f;
+    [SerializeField] private float maxHealth = 50f;
     [SerializeField] private float mp = 20f;
+    [SerializeField] private string name;
+    
+    
+   
 
+    public string Name
+    {
+        get { return name;  }
+    }
+
+    public Attack Attack1
+    {
+        get { return attack1; }
+    }
+
+    public Attack Attack2
+    {
+        get { return attack2; }
+    }
     private string attack1Name;
     private string attack2Name;
 
@@ -29,26 +50,52 @@ public class BeeCeeMonController : MonoBehaviour
         
     }
 
-    public void TakeDamage(float amount, ElementType element)
+    public void TakeDamage(Attack attack)
     {
+        if (attack == null) { return; }
+        ElementType element = attack.AttackElement;
+        float damage = attack.DamageAmount;
         switch (element)
         {
             case ElementType.Fire:
-                if (beeceeMonElement == ElementType.Fire)
+                if (ownElement == ElementType.Fire)
                 {
-                    amount = 0;
+                    damage *= -1;
+                }
+                if (ownElement == ElementType.Water)
+                {
+                    damage *= 0f;
+                }
+                if (ownElement == ElementType.Wind)
+                {
+                    damage *= 2;
                 }
                 break;
             case ElementType.Water:
-
-
+                if (ownElement == ElementType.Fire)
+                {
+                    damage *= 2;
+                }
+                if (ownElement == ElementType.Water)
+                {
+                    damage *= 0f;
+                }
+                if (ownElement == ElementType.Earth)
+                {
+                    damage *= 2;
+                }
                 break;
             case ElementType.Earth:
                 break;
             case ElementType.Wind:
                 break;
         }
-        
+        health -= damage;
+    }
+
+    public void ChooseBeeceeMon(GameObject creature)
+    {
+
     }
 }
 
