@@ -9,6 +9,7 @@ public class EnemyController : MonoBehaviour
 
     [SerializeField] private float health = 50;
     [SerializeField] private float maxHealth = 50;
+    [SerializeField] private Attack enemyAttack;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

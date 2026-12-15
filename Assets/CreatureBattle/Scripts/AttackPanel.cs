@@ -60,4 +60,17 @@ public class AttackPanel : MonoBehaviour
 
         
     }
+    public void Attack2Clicked()
+    {
+
+        if (battleManager.CurrentState == BattleManager.BattleState.EnemyTurn) { return; }
+        if (battleManager.CurrentState == BattleManager.BattleState.PlayerTurn)
+        {
+            battleManager.ChangeState(BattleManager.BattleState.SelectEnemy);
+        }
+
+        battleManager.chosenAttack = battleManager.ActiveContoller.Attack2;
+
+        
+    }
 }
