@@ -41,7 +41,22 @@ public class AttackPanel : MonoBehaviour
         attackButtonText1.text = battleManager.ActiveAttack1.AttackName;
         attackButtonText2.text = battleManager.ActiveAttack2.AttackName;
         nameText.text = battleManager.ActiveContoller.Name;
-        hpText.text = $"";
+        hpText.text = $"HP:{battleManager.ActiveContoller.Health} / {battleManager.ActiveContoller.MaxHealth}";
+        mpText.text = $"MP: {battleManager.ActiveContoller.Mp}";
+
+        
+    }
+
+    public void Attack1Clicked()
+    {
+
+        if (battleManager.CurrentState == BattleManager.BattleState.EnemyTurn) { return; }
+        if (battleManager.CurrentState == BattleManager.BattleState.PlayerTurn)
+        {
+            battleManager.ChangeState(BattleManager.BattleState.SelectEnemy);
+        }
+
+        battleManager.chosenAttack = battleManager.ActiveContoller.Attack1;
 
         
     }

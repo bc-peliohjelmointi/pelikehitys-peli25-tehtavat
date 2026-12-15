@@ -13,7 +13,9 @@ public class BeeCeeMonController : MonoBehaviour
     [SerializeField] private string name;
     
     
-   
+   public float Health { get { return health; } }
+   public float MaxHealth { get { return maxHealth; } }
+   public float Mp { get { return mp; } }
 
     public string Name
     {

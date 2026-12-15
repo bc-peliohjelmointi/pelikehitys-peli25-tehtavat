@@ -8,6 +8,8 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private GameObject beeceeMon1;
     [SerializeField] private GameObject beeceeMon2;
     [SerializeField] private AttackPanel attackPanel;
+
+    public Attack chosenAttack;
  
     private GameObject activeCreature;
 
@@ -80,5 +82,10 @@ public class BattleManager : MonoBehaviour
         }
 
         attackPanel.RefreshPanel();
+    }
+
+    public void ChangeState(BattleState newState)
+    {
+        currentState = newState;
     }
 }
