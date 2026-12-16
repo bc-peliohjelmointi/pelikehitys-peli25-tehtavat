@@ -39,7 +39,7 @@ public class BattleManager : MonoBehaviour
 
     [SerializeField] private Canvas GameUI;
 
-
+    // enum Battlestate kertoo eri metodeille, missä vaiheessa pelikierrosta mennään.
     public enum BattleState
     {
         PlayerTurn,
@@ -47,12 +47,12 @@ public class BattleManager : MonoBehaviour
         EnemyTurn,
         
     }
-
+    //currentState-muuttujaan tallennetaan tämän hetkinen pelikierroksen vaihe
     private BattleState currentState = BattleState.PlayerTurn;
-
+    //public versio samasta muuttujasta, jotta muut skriptit voivat myös nähdä sen. pelkkä get, jotta eivät voi muuttaa sitä kuitenkaan.
     public BattleState CurrentState { get { return currentState; } }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Startissa haetaan tarvittavat komponentit muutujiin ja päivitetään hyökkäyspaneeli (se missä on hyökkäysnapit ja oman otuksen HP ja MP)
     void Start()
     {
         enemyController1 = fireMonster.GetComponent<EnemyController>();
