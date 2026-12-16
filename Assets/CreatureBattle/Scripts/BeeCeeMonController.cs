@@ -11,6 +11,8 @@ public class BeeCeeMonController : MonoBehaviour
     [SerializeField] private float maxHealth = 50f;
     [SerializeField] private float mp = 20f;
     [SerializeField] private string name;
+
+    public float DamageTaken;
     
     
    public float Health { get { return health; } }
@@ -62,7 +64,7 @@ public class BeeCeeMonController : MonoBehaviour
             case ElementType.Fire:
                 if (ownElement == ElementType.Fire)
                 {
-                    damage *= -1;
+                    damage *= 0.5f;
                 }
                 if (ownElement == ElementType.Water)
                 {
@@ -92,7 +94,9 @@ public class BeeCeeMonController : MonoBehaviour
             case ElementType.Wind:
                 break;
         }
+        DamageTaken = damage;
         health -= damage;
+        
     }
 
     public void ChooseBeeceeMon(GameObject creature)

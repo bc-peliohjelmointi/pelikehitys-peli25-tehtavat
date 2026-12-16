@@ -73,4 +73,9 @@ public class AttackPanel : MonoBehaviour
 
         
     }
+
+    public void DamageNumber(int damage)
+    {
+
+    }
 }

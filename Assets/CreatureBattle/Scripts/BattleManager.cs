@@ -1,5 +1,7 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
+using UnityEngine.AdaptivePerformance.Provider;
 
 public class BattleManager : MonoBehaviour
 {
@@ -9,6 +11,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private GameObject beeceeMon1;
     [SerializeField] private GameObject beeceeMon2;
     [SerializeField] private AttackPanel attackPanel;
+    [SerializeField] private GameObject damageNumber;
 
     public Attack chosenAttack;
  
@@ -57,6 +60,7 @@ public class BattleManager : MonoBehaviour
         activeController = beeceeMon1.GetComponent<BeeCeeMonController>();
         activeAttack1 = activeController.Attack1;
         activeAttack2 = activeController.Attack2;
+        activeCreature = beeceeMon1;
         attackPanel.RefreshPanel(); 
 
         
@@ -66,15 +70,12 @@ public class BattleManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (currentState == BattleState.EnemyTurn)
-        {
-            EnemyTurn(activeEnemy.GetComponent<SpriteRenderer>(), activeCreature.transform);
-        }
+        
     }
 
     public void OnCreatureClicked(GameObject creature)
     {
-        activeCreature = creature;
+        
 
         if (currentState == BattleState.PlayerTurn)
         {
@@ -86,43 +87,77 @@ public class BattleManager : MonoBehaviour
             activeAttack2 = activeController.Attack2;
         }
 
-        attackPanel.RefreshPanel();
-    }
-
-    public void OnEnemyClicked(GameObject enemy)
-    {
-        if (currentState== BattleState.SelectEnemy)
+        if (currentState == BattleState.SelectEnemy && creature.GetComponent<EnemyController>() != null)
         {
-            enemy.GetComponent<EnemyController>().TakeDamage(chosenAttack);
+            creature.GetComponent<EnemyController>().TakeDamage(chosenAttack);
+            GameObject number = Instantiate(damageNumber, new Vector3 (creature.transform.position.x, creature.transform.position.y + 1, creature.transform.position.z), creature.transform.rotation);
+            StartCoroutine(Shake(creature.transform));
+            number.GetComponent<TMP_Text>().text = $"{creature.GetComponent<EnemyController>().DamageTaken}";
+            Destroy(number, 1f);
+            Debug.Log("called" + chosenAttack);
             ChangeState(BattleState.EnemyTurn);
+
+            int chosenEnemy = Random.Range(0, 2);
+
+            if (chosenEnemy == 0)
+            {
+                activeEnemy = fireMonster;
+            }
+            else if (chosenEnemy == 1)
+            {
+                activeEnemy = waterMonster;
+            }
+            int randomTarget = Random.Range(0, 2);
+
+            if (randomTarget == 0) 
+                { activeCreature = beeceeMon1; }
+
+            else if (randomTarget == 0) 
+                { activeCreature = beeceeMon2; }
+
+            StartCoroutine( EnemyTurn(activeEnemy.GetComponent<SpriteRenderer>(), activeCreature.transform));
         }
 
 
+
+        attackPanel.RefreshPanel();
     }
+
+    
 
     public void ChangeState(BattleState newState)
     {
         currentState = newState;
+        Debug.Log("Changet state to" + newState);
     }
 
     private IEnumerator EnemyTurn(SpriteRenderer attacker, Transform defender)
     {
-        currentState = BattleState.EnemyTurn;
+        Debug.Log("Enemy turn commencing");
+
         yield return new WaitForSeconds(1f);
         yield return Flash(attacker);
-        int chosenEnemy = Random.Range(0, 2);
 
-        if (chosenEnemy == 0)
-        {
-            activeEnemy = fireMonster;
-        }
-        else if (chosenEnemy == 1)
-        {
-            activeEnemy = waterMonster;
-        }
-        activeCreature = beeceeMon1;
-        yield return Flash(activeEnemy.GetComponent<SpriteRenderer>());
-        yield return Shake(activeCreature.transform);
+        Attack activeEnemyAttack = activeEnemy.GetComponent<EnemyController>().EnemyAttack;
+
+        BeeCeeMonController target = defender.GetComponent<BeeCeeMonController>();
+
+        target.TakeDamage(activeEnemyAttack);
+
+        GameObject number = Instantiate(
+            damageNumber,
+            defender.position + Vector3.up,
+            Quaternion.identity
+        );
+
+        number.GetComponent<TMP_Text>().text = target.DamageTaken.ToString();
+
+        Destroy(number, 1f);
+
+        yield return Shake(defender);
+
+        ChangeState(BattleState.PlayerTurn);
+        attackPanel.RefreshPanel();
     }
 
     private IEnumerator Flash(SpriteRenderer sprite)

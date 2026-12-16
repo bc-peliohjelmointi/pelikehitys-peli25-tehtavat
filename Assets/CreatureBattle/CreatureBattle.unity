@@ -154,7 +154,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 60.3}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &149051127
 CanvasRenderer:
@@ -417,7 +417,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 236658399}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 953371001}
+        m_TargetAssemblyTypeName: AttackPanel, Assembly-CSharp
+        m_MethodName: Attack2Clicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &236658399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -723,6 +735,7 @@ MonoBehaviour:
   maxHealth: 50
   mp: 20
   name: Leiskaus
+  DamageTaken: 0
 --- !u!212 &747806435
 SpriteRenderer:
   serializedVersion: 2
@@ -1250,7 +1263,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 113.7}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1467588787
 CanvasRenderer:
@@ -1364,6 +1377,7 @@ GameObject:
   - component: {fileID: 1487510600}
   - component: {fileID: 1487510602}
   - component: {fileID: 1487510603}
+  - component: {fileID: 1487510604}
   m_Layer: 0
   m_Name: vesiVihollinen_0
   m_TagString: Untagged
@@ -1509,6 +1523,20 @@ MonoBehaviour:
   health: 50
   maxHealth: 50
   enemyAttack: {fileID: 11400000, guid: 2559303668e2e0c4099a2079d1c07aef, type: 2}
+  DamageTaken: 0
+--- !u!114 &1487510604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487510599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 809a1d6a413939a4c9abc82afec7d574, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clickable
+  battleManager: {fileID: 1785981615}
 --- !u!1 &1785981614
 GameObject:
   m_ObjectHideFlags: 0
@@ -1543,6 +1571,7 @@ MonoBehaviour:
   beeceeMon1: {fileID: 1860721997}
   beeceeMon2: {fileID: 747806433}
   attackPanel: {fileID: 953371001}
+  damageNumber: {fileID: 3562539371898199312, guid: 8942d1f90bf1c6b4aba962f1d3e25810, type: 3}
   chosenAttack: {fileID: 0}
   GameUI: {fileID: 846908055}
 --- !u!4 &1785981616
@@ -1810,6 +1839,7 @@ MonoBehaviour:
   maxHealth: 50
   mp: 20
   name: Loiskaus
+  DamageTaken: 0
 --- !u!61 &1860722001
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2004,7 +2034,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 7.100006}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2056515270
 GameObject:
@@ -2018,6 +2048,7 @@ GameObject:
   - component: {fileID: 2056515271}
   - component: {fileID: 2056515273}
   - component: {fileID: 2056515274}
+  - component: {fileID: 2056515275}
   m_Layer: 0
   m_Name: tuliVihollinen_0
   m_TagString: Untagged
@@ -2117,6 +2148,7 @@ MonoBehaviour:
   health: 50
   maxHealth: 50
   enemyAttack: {fileID: 11400000, guid: afeb7fd4fa3c2d24589b3efe28863dce, type: 2}
+  DamageTaken: 0
 --- !u!61 &2056515274
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2163,6 +2195,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.92, y: 4.01}
   m_EdgeRadius: 0
+--- !u!114 &2056515275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056515270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 809a1d6a413939a4c9abc82afec7d574, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clickable
+  battleManager: {fileID: 1785981615}
 --- !u!1 &2118157628
 GameObject:
   m_ObjectHideFlags: 0
@@ -2245,7 +2290,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2118157631}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 953371001}
+        m_TargetAssemblyTypeName: AttackPanel, Assembly-CSharp
+        m_MethodName: Attack1Clicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2118157631
 MonoBehaviour:
   m_ObjectHideFlags: 0
