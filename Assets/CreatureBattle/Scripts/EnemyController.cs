@@ -10,7 +10,12 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float health = 50;
     [SerializeField] private float maxHealth = 50;
     [SerializeField] private Attack enemyAttack;
+    public Attack EnemyAttack
+    {
+        get { return enemyAttack; }
+    }
 
+    public float DamageTaken;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,7 +27,7 @@ public class EnemyController : MonoBehaviour
     {
         
     }
-
+    //vahingonottometodi. tässä on switchillä toteutetut kertoimet eri elementeille. koska pelissä on vain tuli ja vesi tällä hetkellä, maa ja tuuli on jätetty tyhjäksi. jos haluat tehdä niille elementeille hyökkäyksiä tai otuksia, täytä ne switchiin.
     public void TakeDamage(Attack attack)
     {
         if (attack == null) { return; }
@@ -33,7 +38,7 @@ public class EnemyController : MonoBehaviour
             case ElementType.Fire:
                 if (ownElement == ElementType.Fire)
                 {
-                    damage *= -1;
+                    damage *= 0.5f;
                 }
                 if (ownElement == ElementType.Water)
                 {
@@ -41,22 +46,23 @@ public class EnemyController : MonoBehaviour
                 }
                 if (ownElement == ElementType.Wind)
                 {
-                    damage *= 2;
+                    damage *= 1.5f;
                 }
                 break;
             case ElementType.Water:
                 if (ownElement == ElementType.Fire)
                 {
-                    damage *= 2;
+                    damage *= 1.5f;
                 }
                 if (ownElement == ElementType.Water)
                 {
+                    damage *= 0.5f;
+                }
+                if (ownElement == ElementType.Wind)
+                {
                     damage *= 0f;
                 }
-                if (ownElement == ElementType.Earth)
-                {
-                    damage *= 2;
-                }
+                
                 break;
             case ElementType.Earth:
                 break;
@@ -65,6 +71,8 @@ public class EnemyController : MonoBehaviour
 
                 
         }
+        DamageTaken = damage;
         health -= damage;
+        
     }
 }

@@ -35,7 +35,7 @@ public class AttackPanel : MonoBehaviour
     {
         
     }
-
+    //tämä metodi päivittää taisteluvalikon. sitä kutsutaan yleensä aina, kun jotain tapahtuu, jotta hyökkäykset, kestopisteet ja magiapisteet näkyvät oikein.
     public void RefreshPanel()
     {
         attackButtonText1.text = battleManager.ActiveAttack1.AttackName;
@@ -47,6 +47,7 @@ public class AttackPanel : MonoBehaviour
         
     }
 
+    //mitä tapahtuu, kun painetaan ylempää hyökkäysnappulaa
     public void Attack1Clicked()
     {
 
@@ -60,6 +61,8 @@ public class AttackPanel : MonoBehaviour
 
         
     }
+
+    //mitä tapahtuu, kun painetaan alempaa hyökkäysnappulaa
     public void Attack2Clicked()
     {
 
@@ -72,5 +75,10 @@ public class AttackPanel : MonoBehaviour
         battleManager.chosenAttack = battleManager.ActiveContoller.Attack2;
 
         
+    }
+
+    public void DamageNumber(int damage)
+    {
+
     }
 }
