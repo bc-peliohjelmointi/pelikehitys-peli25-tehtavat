@@ -53,7 +53,7 @@ public class BeeCeeMonController : MonoBehaviour
     {
         
     }
-
+    //vahingonottometodi. tässä on switchillä toteutetut kertoimet eri elementeille. koska pelissä on vain tuli ja vesi tällä hetkellä, maa ja tuuli on jätetty tyhjäksi. jos haluat tehdä niille elementeille hyökkäyksiä tai otuksia, täytä ne switchiin.
     public void TakeDamage(Attack attack)
     {
         if (attack == null) { return; }
@@ -99,9 +99,6 @@ public class BeeCeeMonController : MonoBehaviour
         
     }
 
-    public void ChooseBeeceeMon(GameObject creature)
-    {
-
-    }
+ 
 }
 

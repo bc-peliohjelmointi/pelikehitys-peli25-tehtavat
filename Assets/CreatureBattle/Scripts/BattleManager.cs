@@ -73,10 +73,11 @@ public class BattleManager : MonoBehaviour
         
     }
 
+    //mitä tapahtuu kun otusta klikataan. klikattava otus voi olla oma otus tai vihollinen.
     public void OnCreatureClicked(GameObject creature)
     {
         
-
+        //haetaan klikatun otuksen controller sekä hyökkäykset, jos klikattu otus on pelaajan otus. jos tila on pelaajan vuoro, mutta ei kohteen valinta, vain omien otusten klikkaaminen tekee mitään.
         if (currentState == BattleState.PlayerTurn)
         {
             if (creature.GetComponent<EnemyController>() != null) { return; }
@@ -86,7 +87,7 @@ public class BattleManager : MonoBehaviour
             activeAttack1 = activeController.Attack1;
             activeAttack2 = activeController.Attack2;
         }
-
+        //haetaan klikatun otuksen controller, jos on jo klikattu pelajaan vuorolla jotain hyökkäystä, eli tila on vaihtunut tilaan "SelectEnemy".
         if (currentState == BattleState.SelectEnemy && creature.GetComponent<EnemyController>() != null)
         {
             creature.GetComponent<EnemyController>().TakeDamage(chosenAttack);
@@ -124,13 +125,14 @@ public class BattleManager : MonoBehaviour
     }
 
     
-
+    // metodi, joka vaihtaa tilaa.
     public void ChangeState(BattleState newState)
     {
         currentState = newState;
         Debug.Log("Changet state to" + newState);
     }
 
+    //vihollisvuoron metodi. metodi on IEnumerator, jotta voidaan käyttää WatiForSeconds-metodia, eli odottaa jokin aika ennen suoritusta. Jos ei odotettaisi, koko vihollisvuoro kestäisi silmänräpäyksen.
     private IEnumerator EnemyTurn(SpriteRenderer attacker, Transform defender)
     {
         Debug.Log("Enemy turn commencing");
@@ -160,6 +162,7 @@ public class BattleManager : MonoBehaviour
         attackPanel.RefreshPanel();
     }
 
+    // väläyttää valittua SpriteRenderiä, tässä tapauksessa hyökkävää vihollista. Tätä metodia kutsutaan EnemyTurn -metodissa.
     private IEnumerator Flash(SpriteRenderer sprite)
     {
         Color originalColor = sprite.color;
@@ -170,6 +173,7 @@ public class BattleManager : MonoBehaviour
 
     }
 
+    // täräyttää iskua ottavaa spriteä. käytetään sekä vihollisen että oman otuksen saadessa vahinkoa.
     private IEnumerator Shake(Transform spriteTransform)
     {
         Vector3 originalPosition = spriteTransform.localPosition;
